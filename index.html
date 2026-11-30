@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOW MARKET | Tienda Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ml-yellow: #ffe600;
+      --ml-yellow-light: #fff159;
+      --ml-navy: #2d3277;
+      --ml-blue: #3483fa;
+      --ml-blue-dark: #2968c8;
+      --ml-green: #00a650;
+      --ml-bg: #ebebeb;
+      --card: #ffffff;
+      --text: #333333;
+      --muted: #666666;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--ml-bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--ml-yellow);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ml-navy);
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      background: var(--ml-navy);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 500px;
+      display: flex;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--ml-blue); color: #fff; }
+    .btn-primary:hover { background: var(--ml-blue-dark); }
+    .btn-ghost { background: rgba(255,255,255,0.75); color: var(--ml-navy); }
+    .btn-ghost:hover { background: #fff; }
+    .hero-banner {
+      background: linear-gradient(180deg, var(--ml-yellow) 0%, #fff799 55%, var(--ml-bg) 100%);
+      padding: 24px 16px 14px;
+    }
+    .hero-card {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--ml-navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .shipping-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6f7ee;
+      color: var(--ml-green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+    .cloud-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--ml-blue);
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+      flex: 1;
+    }
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ml-blue);
+      color: #fff;
+      border-color: var(--ml-blue);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-3px); }
+    .product-img {
+      height: 170px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-campaign {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--ml-navy);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .product-cat { font-size: 0.72rem; font-weight: 700; color: var(--ml-blue); text-transform: uppercase; }
+    .product-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 1.35rem; font-weight: 800; color: #111; }
+    .old-price { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .discount-tag { font-size: 0.78rem; font-weight: 700; color: var(--ml-green); }
+    .free-ship { font-size: 0.76rem; font-weight: 700; color: var(--ml-green); }
+    .variant-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8f9fa;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+    .variant-box select, .variant-box input {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 0.8rem;
+      background: #fff;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .pay-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #fff;
+    }
+    .pay-card.selected {
+      border-color: var(--ml-blue);
+      background: #eef5ff;
+    }
+    .progress-track {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      position: relative;
+    }
+    .progress-step {
+      flex: 1;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .progress-step.done { color: var(--ml-green); }
+    .progress-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d1d5db;
+      margin: 0 auto 4px;
+    }
+    .progress-step.done .progress-dot { background: var(--ml-green); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: var(--ml-blue); text-decoration: none; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span>GLOW MARKET</span>
+      <span class="brand-badge">San Felipe Orizatlán</span>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar productos, marcas, categorías..." oninput="renderCatalog()" />
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="openOrdersModal()">📦 Mis compras (<span id="ordersCount">0</span>)</button>
+      <button class="btn btn-primary" onclick="openCartModal()">🛒 Carrito (<span id="cartCount">0</span>)</button>
+      <button class="btn btn-ghost" onclick="openAdminModal()">⚙️ Admin</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero-banner">
+  <div class="hero-card">
+    <div>
+      <h1 class="hero-title">Compra fácil, gana puntos y aprovecha ofertas reales</h1>
+      <p style="font-size:0.9rem;color:#4b5563;">Elige color, talla, capacidad y estilo en tus productos favoritos.</p>
+      <div class="shipping-pill">🚚 Envíos locales GRATIS exclusivamente en San Felipe Orizatlán · Fuera (ej. Huejutla) gratis &gt; $200 MXN</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="cloud-status" id="syncBadge">☁️ Sincronización en tiempo real lista</div>
+      <div style="font-size:0.8rem;color:#666;margin-top:6px;">Puntos acumulados: <strong id="pointsDisplay">0 pts</strong></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="filters-bar">
+    <div class="chip-group" id="categoryChips"></div>
+    <div class="chip-group" id="campaignChips"></div>
+  </div>
+  <div class="grid" id="catalogGrid"></div>
+</main>
+
+<!-- CART MODAL -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🛒 Tu Carrito de Compras</h3>
+      <button class="btn btn-ghost" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+      <label style="font-weight:700;font-size:0.85rem;">Tipo de entrega:</label>
+      <select id="deliveryZone" onchange="renderCart()" style="width:100%;padding:9px;border-radius:8px;border:1px solid #d1d5db;margin:6px 0;">
+        <option value="local">Envío Local - Solo San Felipe Orizatlán (GRATIS)</option>
+        <option value="foraneo">Envío a otro lugar (ej. Huejutla - Gratis en compras &gt; $200 MXN)</option>
+      </select>
+      <p style="font-size:0.78rem;color:var(--ml-green);font-weight:700;margin-bottom:10px;">
+        Nota: Los envíos locales gratuitos aplican exclusivamente dentro de San Felipe Orizatlán.
+      </p>
+
+      <label style="font-weight:700;font-size:0.85rem;">Método de pago:</label>
+      <div class="pay-grid" id="paymentCards">
+        <div class="pay-card selected" data-pay="WhatsApp" onclick="selectPayment(this)">
+          <strong>💬 WhatsApp</strong>
+          <p style="font-size:0.75rem;color:#666;margin-top:4px;">Confirma tu pedido directo por chat.</p>
+        </div>
+        <div class="pay-card" data-pay="Transferencia SPEI" onclick="selectPayment(this)">
+          <strong>🏦 Transferencia SPEI</strong>
+          <p style="font-size:0.75rem;color:#666;margin-top:4px;">Pago rápido interbancario.</p>
+        </div>
+        <div class="pay-card" data-pay="Pago contra entrega" onclick="selectPayment(this)">
+          <strong>💵 Contra entrega</strong>
+          <p style="font-size:0.75rem;color:#666;margin-top:4px;">Paga al recibir en San Felipe.</p>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top:10px;">
+        <input type="text" id="custName" placeholder="Tu nombre completo" />
+        <input type="text" id="custAddress" placeholder="Dirección o referencia de entrega" />
+      </div>
+
+      <div id="cartSummary" style="background:#f8fafc;padding:12px;border-radius:10px;margin:10px 0;font-size:0.9rem;"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;" onclick="placeOrder()">Confirmar Pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDERS MODAL -->
+<div class="modal-backdrop" id="ordersModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📦 Mis Compras y Seguimiento Local</h3>
+      <button class="btn btn-ghost" onclick="closeModal('ordersModal')">✕</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>⚙️ Panel de Administración (Tiempo Real)</h3>
+      <button class="btn btn-ghost" onclick="closeModal('adminModal')">✕</button>
+    </div>
+    <div id="adminLoginBox">
+      <p style="font-size:0.85rem;margin-bottom:8px;">Ingresa tu PIN de administrador (por defecto: <strong>1234</strong>):</p>
+      <div style="display:flex;gap:8px;">
+        <input type="password" id="adminPinInput" placeholder="PIN" style="padding:9px;border-radius:8px;border:1px solid #d1d5db;" />
+        <button class="btn btn-primary" onclick="unlockAdmin()">Entrar</button>
+      </div>
+    </div>
+
+    <div id="adminPanelContent" style="display:none;">
+      <div style="background:#eef5ff;padding:12px;border-radius:10px;margin-bottom:14px;">
+        <h4 style="font-size:0.9rem;color:var(--ml-navy);margin-bottom:6px;">☁️ Conectar Firebase Realtime Database (para ver cambios desde tu celular en todos los clientes)</h4>
+        <p style="font-size:0.78rem;color:#4b5563;margin-bottom:8px;">Pega la URL de tu base de datos de Firebase (ej. <code>https://tu-proyecto-default-rtdb.firebaseio.com</code>) para sincronizar productos y pedidos en vivo:</p>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="firebaseUrlInput" placeholder="https://tu-proyecto.firebaseio.com" style="flex:1;padding:8px;border-radius:8px;border:1px solid #cbd5e1;font-size:0.82rem;" />
+          <button class="btn btn-primary" onclick="saveFirebaseUrl()">Conectar Nube</button>
+        </div>
+      </div>
+
+      <h4 style="margin-bottom:8px;">➕ Agregar / Editar Producto</h4>
+      <div class="form-grid">
+        <input type="text" id="pName" placeholder="Nombre del producto" />
+        <input type="number" id="pPrice" placeholder="Precio actual (MXN)" />
+        <input type="number" id="pOldPrice" placeholder="Precio anterior (opcional)" />
+        <select id="pCategory">
+          <option value="Ropa">Ropa</option>
+          <option value="Tecnología">Tecnología</option>
+          <option value="Hogar">Hogar</option>
+          <option value="Belleza">Belleza</option>
+          <option value="Accesorios">Accesorios</option>
+        </select>
+        <select id="pCampaign">
+          <option value="General">Sin campaña</option>
+          <option value="Buen Fin">Buen Fin</option>
+          <option value="Black Friday">Black Friday</option>
+          <option value="Verano">Verano</option>
+        </select>
+        <input type="text" id="pIcon" placeholder="Emoji o URL de imagen (ej. 🎧)" />
+        <input type="text" id="pColors" placeholder="Colores (ej. Negro, Blanco, Azul)" />
+        <input type="text" id="pSizes" placeholder="Tallas (ej. S, M, L, XL)" />
+        <input type="text" id="pCapacity" placeholder="Capacidad / ml (ej. 500ml, 1L)" />
+        <input type="text" id="pStyles" placeholder="Estilo / Modelo (ej. Inalámbrico, Clásico)" />
+      </div>
+      <button class="btn btn-primary" onclick="addProduct()">Guardar Producto en Catálogo</button>
+
+      <h4 style="margin:16px 0 8px;">📋 Productos Publicados</h4>
+      <div id="adminProductsList"></div>
+
+      <h4 style="margin:16px 0 8px;">🚚 Pedidos Recibidos (Cambiar estado de envío)</h4>
+      <div id="adminOrdersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="infoModalTitle">Información</h3>
+      <button class="btn btn-ghost" onclick="closeModal('infoModal')">✕</button>
+    </div>
+    <div id="infoModalBody" style="font-size:0.9rem;line-height:1.5;color:#374151;"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 <strong>GLOW MARKET</strong> · Envíos locales gratuitos solo en San Felipe Orizatlán.</div>
+    <div class="footer-links">
+      <a onclick="showInfo('payments')">Medios de pago</a>
+      <a onclick="showInfo('privacy')">Política y privacidad</a>
+      <a onclick="openAdminModal()">Administración en tiempo real</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: "Audífonos Bluetooth Pro", price: 320, oldPrice: 450, category: "Tecnología", campaign: "Black Friday", icon: "🎧", colors: "Negro, Blanco, Azul", sizes: "", capacity: "", styles: "Inalámbricos, Cancelación de ruido" },
+    { id: 2, name: "Termo Térmico Acero Inox", price: 210, oldPrice: 280, category: "Hogar", campaign: "Verano", icon: "🥤", colors: "Rosa Pastel, Menta, Negro", sizes: "", capacity: "500ml, 750ml, 1000ml", styles: "Popote, Tapa rosca" },
+    { id: 3, name: "Sudadera Oversize Urbana", price: 380, oldPrice: 490, category: "Ropa", campaign: "Buen Fin", icon: "🧥", colors: "Beige, Gris, Negro", sizes: "S, M, L, XL", capacity: "", styles: "Con capucha, Sin capucha" },
+    { id: 4, name: "Smartwatch Deportivo Fit", price: 450, oldPrice: 620, category: "Tecnología", campaign: "Black Friday", icon: "⌚", colors: "Negro, Rosa, Plata", sizes: "", capacity: "", styles: "Correa silicón, Correa metálica" },
+    { id: 5, name: "Set Skincare Hidratante", price: 260, oldPrice: 340, category: "Belleza", campaign: "Buen Fin", icon: "🧴", colors: "", sizes: "", capacity: "120ml, 250ml", styles: "Piel mixta, Piel seca" },
+    { id: 6, name: "Mochila Antirrobo USB", price: 340, oldPrice: 420, category: "Accesorios", campaign: "General", icon: "🎒", colors: "Negro, Gris Oxford, Azul Marino", sizes: "Mediana, Grande", capacity: "20L, 28L", styles: "Ejecutiva, Casual" },
+    { id: 7, name: "Playera Básica Algodón", price: 160, oldPrice: 210, category: "Ropa", campaign: "Verano", icon: "👕", colors: "Blanco, Negro, Azul Cielo", sizes: "CH, M, G, XG", capacity: "", styles: "Cuello redondo, Cuello V" },
+    { id: 8, name: "Bocina Portátil Resistente", price: 290, oldPrice: 390, category: "Tecnología", campaign: "Verano", icon: "🔊", colors: "Rojo, Negro, Azul", sizes: "", capacity: "", styles: "Mini, Bass Boost" },
+    { id: 9, name: "Lámpara LED Escritorio", price: 195, oldPrice: 250, category: "Hogar", campaign: "General", icon: "💡", colors: "Blanco, Negro", sizes: "", capacity: "", styles: "Luz cálida, Luz fría" },
+    { id: 10, name: "Gorra Streetwear Clásica", price: 150, oldPrice: 200, category: "Accesorios", campaign: "Verano", icon: "🧢", colors: "Negro, Blanco, Verde", sizes: "Unitalla", capacity: "", styles: "Curva, Plana" },
+    { id: 11, name: "Perfume Corporal Mist", price: 185, oldPrice: 240, category: "Belleza", campaign: "Buen Fin", icon: "🌸", colors: "", sizes: "", capacity: "100ml, 250ml", styles: "Vainilla, Floral, Frutal" },
+    { id: 12, name: "Vaso Cafetero Doble Pared", price: 175, oldPrice: 230, category: "Hogar", campaign: "General", icon: "☕", colors: "Blanco, Verde Salvia, Rosa", sizes: "", capacity: "350ml, 480ml", styles: "Tapa deslizable" },
+    { id: 13, name: "Tenis Casuales Ligeros", price: 520, oldPrice: 680, category: "Ropa", campaign: "Black Friday", icon: "👟", colors: "Blanco, Negro", sizes: "24, 25, 26, 27, 28", capacity: "", styles: "Clásico, Urbano" },
+    { id: 14, name: "Power Bank Carga Rápida", price: 310, oldPrice: 400, category: "Tecnología", campaign: "Buen Fin", icon: "🔋", colors: "Negro, Blanco", sizes: "", capacity: "10000mAh, 20000mAh", styles: "USB-C, Dual USB" },
+    { id: 15, name: "Organizador Cosméticos", price: 190, oldPrice: 260, category: "Belleza", campaign: "General", icon: "💄", colors: "Transparente, Blanco, Rosa", sizes: "Chico, Grande", capacity: "", styles: "Giratorio, Cajones" }
+  ];
+
+  // URL de Firebase Realtime Database preconfigurada para todos los clientes:
+  const PRESET_FIREBASE_URL = "https://glow-market-2801f-default-rtdb.firebaseio.com";
+
+  let firebaseUrl = localStorage.getItem('glow_firebase_url') || PRESET_FIREBASE_URL;
+  let products = JSON.parse(localStorage.getItem('glow_products')) || DEFAULT_PRODUCTS;
+  let cart = JSON.parse(localStorage.getItem('glow_cart')) || [];
+  let orders = JSON.parse(localStorage.getItem('glow_orders')) || [];
+  let points = Number(localStorage.getItem('glow_points') || 0);
+  let selectedCategory = "Todas";
+  let selectedCampaign = "Todas";
+  let selectedPayment = "WhatsApp";
+
+  function cleanDbUrl(url) {
+    return (url || "").trim().replace(/\/+$/, "");
+  }
+
+  async function syncFromCloud() {
+    const base = cleanDbUrl(firebaseUrl);
+    const badge = document.getElementById('syncBadge');
+    if (!base) {
+      badge.textContent = "📱 Modo local activo (conecta Firebase en Admin para tiempo real)";
+      return;
+    }
+    try {
+      const res = await fetch(`${base}/glow_market.json`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.products) && data.products.length > 0) {
+          products = data.products;
+          localStorage.setItem('glow_products', JSON.stringify(products));
+        } else {
+          await fetch(`${base}/glow_market.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ products, orders, updatedAt: Date.now() })
+          });
+        }
+        if (data && Array.isArray(data.orders)) {
+          orders = data.orders;
+          localStorage.setItem('glow_orders', JSON.stringify(orders));
+        }
+        badge.textContent = "🟢 Catálogo sincronizado en tiempo real";
+        renderAll();
+      }
+    } catch (e) {
+      badge.textContent = "⚠️ Sin conexión a la nube (usando caché local)";
+    }
+  }
+
+  async function pushToCloud() {
+    localStorage.setItem('glow_products', JSON.stringify(products));
+    localStorage.setItem('glow_orders', JSON.stringify(orders));
+    const base = cleanDbUrl(firebaseUrl);
+    if (!base) return;
+    try {
+      await fetch(`${base}/glow_market.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ products, orders, updatedAt: Date.now() })
+      });
+    } catch (e) {
+      console.error("Error sincronizando con Firebase:", e);
+    }
+  }
+
+  function saveFirebaseUrl() {
+    const val = cleanDbUrl(document.getElementById('firebaseUrlInput').value);
+    firebaseUrl = val;
+    localStorage.setItem('glow_firebase_url', val);
+    pushToCloud().then(() => {
+      syncFromCloud();
+      alert("Conexión guardada y sincronizada en tiempo real.");
+    });
+  }
+
+  function renderFilters() {
+    const cats = ["Todas", "Ropa", "Tecnología", "Hogar", "Belleza", "Accesorios"];
+    const camps = ["Todas", "Buen Fin", "Black Friday", "Verano"];
+    document.getElementById('categoryChips').innerHTML = cats.map(c =>
+      `<button class="chip ${selectedCategory === c ? 'active' : ''}" onclick="selectedCategory='${c}';renderAll()">${c}</button>`
+    ).join('');
+    document.getElementById('campaignChips').innerHTML = camps.map(c =>
+      `<button class="chip ${selectedCampaign === c ? 'active' : ''}" onclick="selectedCampaign='${c}';renderAll()">${c === 'Todas' ? 'Todas las campañas' : '🔥 ' + c}</button>`
+    ).join('');
+  }
+
+  function renderSelect(label, raw, id) {
+    if (!raw || !raw.trim()) return '';
+    const opts = raw.split(',').map(s => s.trim()).filter(Boolean);
+    if (!opts.length) return '';
+    return `<div><label style="font-weight:600;">${label}:</label><select id="${id}">${opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
+  }
+
+  function renderCatalog() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    const list = products.filter(p => {
+      const matchCat = selectedCategory === "Todas" || p.category === selectedCategory;
+      const matchCamp = selectedCampaign === "Todas" || p.campaign === selectedCampaign;
+      const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+      return matchCat && matchCamp && matchQ;
+    });
+
+    const grid = document.getElementById('catalogGrid');
+    if (!list.length) {
+      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:30px;background:#fff;border-radius:12px;">No se encontraron productos con ese filtro.</p>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(p => {
+      const discount = p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      const isUrl = (p.icon || '').startsWith('http');
+      return `
+        <div class="product-card">
+          <div class="product-img">
+            ${p.campaign && p.campaign !== 'General' ? `<span class="badge-campaign">${p.campaign}</span>` : ''}
+            ${isUrl ? `<img src="${p.icon}" alt="${p.name}">` : (p.icon || '🛍️')}
+          </div>
+          <div class="product-body">
+            <span class="product-cat">${p.category}</span>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="price-row">
+              <span class="price">$${p.price}</span>
+              ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ''}
+              ${discount > 0 ? `<span class="discount-tag">${discount}% OFF</span>` : ''}
+            </div>
+            <div class="free-ship">Envío local gratis en San Felipe Orizatlán</div>
+            <div class="variant-box">
+              ${renderSelect('Color', p.colors, `col-${p.id}`)}
+              ${renderSelect('Talla', p.sizes, `siz-${p.id}`)}
+              ${renderSelect('Capacidad / ml', p.capacity, `cap-${p.id}`)}
+              ${renderSelect('Estilo / Modelo', p.styles, `sty-${p.id}`)}
+              <input type="text" id="note-${p.id}" placeholder="Nota opcional (ej. color alternativo)" />
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:auto;" onclick="addToCart(${p.id})">Agregar al carrito</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const color = document.getElementById(`col-${id}`)?.value || '';
+    const size = document.getElementById(`siz-${id}`)?.value || '';
+    const capacity = document.getElementById(`cap-${id}`)?.value || '';
+    const style = document.getElementById(`sty-${id}`)?.value || '';
+    const note = document.getElementById(`note-${id}`)?.value || '';
+    const details = [color, size, capacity, style, note ? `Nota: ${note}` : ''].filter(Boolean).join(' · ');
+
+    cart.push({ uid: Date.now() + Math.random(), id: p.id, name: p.name, price: Number(p.price), details });
+    localStorage.setItem('glow_cart', JSON.stringify(cart));
+    updateBadges();
+    alert(`"${p.name}" se agregó a tu carrito.`);
+  }
+
+  function removeCartItem(uid) {
+    cart = cart.filter(i => i.uid !== uid);
+    localStorage.setItem('glow_cart', JSON.stringify(cart));
+    renderCart();
+    updateBadges();
+  }
+
+  function selectPayment(el) {
+    document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedPayment = el.dataset.pay;
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    if (!cart.length) {
+      container.innerHTML = `<p style="color:#666;padding:12px 0;">Tu carrito está vacío.</p>`;
+      document.getElementById('cartSummary').innerHTML = '';
+      return;
+    }
+    container.innerHTML = cart.map(item => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;">
+        <div>
+          <strong>${item.name}</strong>
+          <div style="font-size:0.78rem;color:#666;">${item.details || 'Estándar'}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <strong>$${item.price}</strong>
+          <button class="btn btn-ghost" onclick="removeCartItem(${item.uid})">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+
+    const subtotal = cart.reduce((s, i) => s + i.price, 0);
+    const zone = document.getElementById('deliveryZone').value;
+    let shipping = 0;
+    let shippingLabel = "GRATIS (Local - San Felipe Orizatlán)";
+    if (zone === 'foraneo') {
+      if (subtotal > 200) {
+        shipping = 0;
+        shippingLabel = "GRATIS (Compra foránea mayor a $200 MXN)";
+      } else {
+        shipping = 60;
+        shippingLabel = "$60 MXN (Gratis en compras mayores a $200 MXN)";
+      }
+    }
+    const total = subtotal + shipping;
+    document.getElementById('cartSummary').innerHTML = `
+      <div>Subtotal: <strong>$${subtotal} MXN</strong></div>
+      <div>Envío: <strong style="color:var(--ml-green);">${shippingLabel}</strong></div>
+      <div style="font-size:1.1rem;margin-top:6px;">Total a pagar: <strong>$${total} MXN</strong></div>
+    `;
+  }
+
+  async function placeOrder() {
+    if (!cart.length) return alert("Agrega al menos un producto al carrito.");
+    const name = document.getElementById('custName').value.trim() || "Cliente";
+    const address = document.getElementById('custAddress').value.trim() || "San Felipe Orizatlán";
+    const zone = document.getElementById('deliveryZone').value;
+    const subtotal = cart.reduce((s, i) => s + i.price, 0);
+    const shipping = (zone === 'foraneo' && subtotal <= 200) ? 60 : 0;
+    const total = subtotal + shipping;
+
+    const order = {
+      id: "GM-" + Math.floor(100000 + Math.random() * 900000),
+      date: new Date().toLocaleDateString('es-MX'),
+      customer: name,
+      address,
+      zone: zone === 'local' ? 'Local (San Felipe Orizatlán)' : 'Foráneo (ej. Huejutla)',
+      payment: selectedPayment,
+      items: [...cart],
+      total,
+      status: 0 // 0: Recibido, 1: En proceso, 2: Entregado
+    };
+
+    orders.unshift(order);
+    points += Math.floor(total / 10);
+    localStorage.setItem('glow_points', points);
+    cart = [];
+    localStorage.setItem('glow_cart', JSON.stringify(cart));
+    await pushToCloud();
+    updateBadges();
+    closeModal('cartModal');
+    openOrdersModal();
+  }
+
+  function renderOrders() {
+    const list = document.getElementById('ordersList');
+    if (!orders.length) {
+      list.innerHTML = `<p style="color:#666;">Aún no tienes pedidos realizados.</p>`;
+      return;
+    }
+    list.innerHTML = orders.map(o => `
+      <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+          <strong>Pedido ${o.id}</strong>
+          <span>${o.date} · <strong>$${o.total} MXN</strong></span>
+        </div>
+        <div style="font-size:0.78rem;color:#666;margin:4px 0;">${o.zone} · Pago: ${o.payment}</div>
+        <div class="progress-track">
+          <div class="progress-step ${o.status >= 0 ? 'done' : ''}"><div class="progress-dot"></div>Pedido recibido</div>
+          <div class="progress-step ${o.status >= 1 ? 'done' : ''}"><div class="progress-dot"></div>En proceso local</div>
+          <div class="progress-step ${o.status >= 2 ? 'done' : ''}"><div class="progress-dot"></div>Entregado</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function unlockAdmin() {
+    const pin = document.getElementById('adminPinInput').value;
+    if (pin === "1234") {
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminPanelContent').style.display = 'block';
+      document.getElementById('firebaseUrlInput').value = firebaseUrl;
+      renderAdminLists();
+    } else {
+      alert("PIN incorrecto.");
+    }
+  }
+
+  async function addProduct() {
+    const name = document.getElementById('pName').value.trim();
+    const price = Number(document.getElementById('pPrice').value);
+    if (!name || !price) return alert("Escribe al menos el nombre y el precio del producto.");
+
+    const newProd = {
+      id: Date.now(),
+      name,
+      price,
+      oldPrice: Number(document.getElementById('pOldPrice').value) || 0,
+      category: document.getElementById('pCategory').value,
+      campaign: document.getElementById('pCampaign').value,
+      icon: document.getElementById('pIcon').value.trim() || "🛍️",
+      colors: document.getElementById('pColors').value.trim(),
+      sizes: document.getElementById('pSizes').value.trim(),
+      capacity: document.getElementById('pCapacity').value.trim(),
+      styles: document.getElementById('pStyles').value.trim()
+    };
+
+    products.unshift(newProd);
+    await pushToCloud();
+    renderAll();
+    renderAdminLists();
+    ['pName','pPrice','pOldPrice','pIcon','pColors','pSizes','pCapacity','pStyles'].forEach(id => document.getElementById(id).value = '');
+    alert("Producto publicado y sincronizado.");
+  }
+
+  async function deleteProduct(id) {
+    products = products.filter(p => p.id !== id);
+    await pushToCloud();
+    renderAll();
+    renderAdminLists();
+  }
+
+  async function advanceOrder(idx) {
+    orders[idx].status = (orders[idx].status + 1) % 3;
+    await pushToCloud();
+    renderAdminLists();
+    renderOrders();
+  }
+
+  function renderAdminLists() {
+    document.getElementById('adminProductsList').innerHTML = products.map(p => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;font-size:0.84rem;">
+        <span><strong>${p.name}</strong> ($${p.price}) · ${p.category}</span>
+        <button class="btn btn-ghost" onclick="deleteProduct(${p.id})">Eliminar</button>
+      </div>
+    `).join('');
+
+    const statusNames = ["Pedido recibido", "En proceso local", "Entregado"];
+    document.getElementById('adminOrdersList').innerHTML = orders.length ? orders.map((o, idx) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:0.82rem;">
+        <div><strong>${o.id}</strong> (${o.customer}) · $${o.total}</div>
+        <button class="btn btn-primary" onclick="advanceOrder(${idx})">Estado: ${statusNames[o.status]} ↻</button>
+      </div>
+    `).join('') : '<p style="font-size:0.8rem;color:#666;">Sin pedidos aún.</p>';
+  }
+
+  function showInfo(type) {
+    const title = document.getElementById('infoModalTitle');
+    const body = document.getElementById('infoModalBody');
+    if (type === 'payments') {
+      title.textContent = "Medios de pago disponibles";
+      body.innerHTML = "<p>• <strong>WhatsApp:</strong> Confirmación directa y rápida.<br>• <strong>Transferencia SPEI:</strong> Pago interbancario inmediato.<br>• <strong>Contra entrega:</strong> Disponible para envíos locales en San Felipe Orizatlán.</p>";
+    } else {
+      title.textContent = "Política de envíos y privacidad";
+      body.innerHTML = "<p>Tus datos se utilizan únicamente para coordinar la entrega de tu pedido. Los envíos locales gratuitos son exclusivos para San Felipe Orizatlán; para envíos foráneos (como Huejutla) el envío es gratis en compras mayores a $200 MXN.</p>";
+    }
+    document.getElementById('infoModal').classList.add('open');
+  }
+
+  function openCartModal() { renderCart(); document.getElementById('cartModal').classList.add('open'); }
+  function openOrdersModal() { renderOrders(); document.getElementById('ordersModal').classList.add('open'); }
+  function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function updateBadges() {
+    document.getElementById('cartCount').textContent = cart.length;
+    document.getElementById('ordersCount').textContent = orders.length;
+    document.getElementById('pointsDisplay').textContent = `${points} pts`;
+  }
+
+  function renderAll() {
+    renderFilters();
+    renderCatalog();
+    updateBadges();
+  }
+
+  renderAll();
+  syncFromCloud();
+  setInterval(syncFromCloud, 8000);
+</script>
+</body>
+</html>
